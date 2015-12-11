@@ -118,15 +118,15 @@ Tracepoints are currently available for the following OMR components: avl, hasht
 
 You can use the environment variable OMR_TRACE_OPTIONS to specify trace options:
 
-    * OMR_TRACE_OPTIONS=[[<key>[=<value>]][:<key>[=<value>]]*]
+    OMR_TRACE_OPTIONS=[[&lt;key&gt;[=&lt;value&gt;]][:<key>[=<value>]]*]
         Replace <key> and <value> with the required information.  
         To specify more than one key/value pair, separate the values with colons.  
         For some trace options only a key is needed without an associated value.  
         For example, the suspend and resume options do not have associated values.  
         If no values are specified, tracing is disabled.
 
-Supported <key> and <value> options:
 <table>
+<caption>Supported &lt;key&gt; and &lt;value&gt; options:</caption>
 <tr>
 <th>Purpose</th> <th>&lt;key&gt;</th> <th>&lt;value&gt;</th> <th>Example</th>
 </tr>
