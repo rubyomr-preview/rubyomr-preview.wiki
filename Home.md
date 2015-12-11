@@ -125,39 +125,91 @@ You can use the environment variable OMR_TRACE_OPTIONS to specify trace options:
         For example, the suspend and resume options do not have associated values.  
         If no values are specified, tracing is disabled.
 
-TODO Remove me after cleaning up option descriptions to be readable:  
-*The following info looks great in a table, which github markdown doesn't support*.
-
 Supported <key> and <value> options:
-Purpose	<key>	<value>	Example
-
-Modify the size of the buffers used to store trace points. (Use dynamic and nodynamiconly when outputing to a trace file)	buffers	
-<value>k|<value>m
-dynamic|nodynamic
-To limit trace buffers to two buffers per thread, each of 128 KB:
-buffers={128k,nodynamic}
-Specify the directory where trace format .dat files are located. This value is needed to print tracepoints to stderr.	format	<path> where<path> is the location of *TraceFormat.dat files from OMR	
-Assuming .dat files are located in /usr/local/bin:
-format=/usr/local/bin
-Print the output to STDERR in real time, with indentation.	iprint	<tracepoint>|all where<tracepoint> is a valid tracepoint specification.	To print all tracepoints with indentation:
-iprint=all
-Trace minimal data. The minimal option records only the time stamp and tracepoint identifier.	minimal	<tracepoint>|all where<tracepoint> is a valid tracepoint specification.	
-minimal=omrmm.0-1 
-Trace maximum data. The maximal option specifies that all associated data is traced. Maximal includes the parameter data for the tracepoint. Select all, a range, or individual tracepoints in a component.	maximal	<tracepoint>|all where<tracepoint> is a valid tracepoint specification.	
-maximal=omrti
-Disable all tracepoints.	none	-	none
-Print the output to STDERR in real time.	print	<tracepoint>|all where<tracepoint> is a valid tracepoint specification.	To print all tracepoints:
-print=all
-Resume tracing globally.	resume	-	To resume tracing:
-resume
-This trace option determines whether tracing is enabled for each thread when using the trigger action.	resumecount	<count>	Start with all tracing turned off. Each thread starts tracing when it has had three resumethisactions performed on it:
-resumecount=3
-Suspends tracing globally (for all threads and all forms of tracing) but leaves tracepoints activated.	suspend	-	To suspend tracing:
-suspend
-This trace option determines whether tracing is enabled for each thread.	suspendcount	<count>	Start with all tracing turned on. Each thread stops tracing when it has had three suspendthisactions performed on it:
-suspendcount=3
-
-TODO Remove me: End of table, back to properly formatted text!
+<table>
+<tr>
+<th>Purpose</th> <th>&lt;key&gt;</th> <th>&lt;value&gt;</th> <th>Example</th>
+</tr>
+<tr>
+<td>Modify the size of the buffers used to store trace points.</td>
+<td>buffers</td>	
+<td>
+  <ul>
+    <li>&lt;value&gt;k|&lt;value&gt;m
+    <li>dynamic|nodynamic
+  </ul>
+</td>
+<td>To limit trace buffers to two buffers per thread, each of 128 KB:<br>
+buffers={128k,nodynamic}</td>
+</tr>
+<tr>
+<td>Specify the directory where trace format .dat files are located. This value is needed to print tracepoints to stderr.</td>
+<td>format</td>
+<td>&lt;path&gt; where &lt;path&gt; is the location of *TraceFormat.dat files from OMR</td>
+<td>Assuming .dat files are located in /usr/local/bin:<br>
+format=/usr/local/bin</td>
+</tr>
+<tr>
+<td>Print the output to stderr in real time, with indentation.</td>
+<td>iprint</td>
+<td>&lt;tracepoint&gt;|all where &lt;tracepoint&gt; is a valid tracepoint specification.</td>
+<td>To print all tracepoints with indentation:<br>
+iprint=all</td>
+</tr>
+<tr>
+<td>Trace minimal data. The minimal option records only the time stamp and tracepoint identifier.</td>
+<td>minimal</td>
+<td>&lt;tracepoint&gt;|all where &lt;tracepoint&gt; is a valid tracepoint specification.</td>
+<td>minimal=omrmm.0-1</td>
+</tr>
+<tr>
+<td>Trace maximum data. The maximal option specifies that all associated data is traced. Maximal includes the parameter data for the tracepoint. Select all, a range, or individual tracepoints in a component.</td>
+<td>maximal</td>
+<td>&lt;tracepoint&gt;|all where &lt;tracepoint&gt; is a valid tracepoint specification.</td>
+<td>maximal=omrti</td>
+</tr>
+<tr>
+<td>Disable all tracepoints.</td>
+<td>none</td>
+<td>-</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Print the output to stderr in real time.</td>
+<td>print</td>
+<td>&lt;tracepoint&gt;|all where &lt;tracepoint&gt; is a valid tracepoint specification.</td>
+<td>To print all tracepoints:<br>
+print=all</td>
+</tr>
+<tr>
+<td>Resume tracing globally.</td>
+<td>resume</td>
+<td>-</td>
+<td>To resume tracing:<br>
+resume</td>
+</tr>
+<tr>
+<td>This trace option determines whether tracing is enabled for each thread when using the trigger action.</td>
+<td>resumecount</td>
+<td>&lt;count&gt;
+<td>Start with all tracing turned off. Each thread starts tracing when it has had three resumethis actions performed on it:<br>
+resumecount=3</td>
+</tr>
+<tr>
+<td>Suspends tracing globally (for all threads and all forms of tracing) but leaves tracepoints activated.</td>
+<td>suspend</td>
+<td>-</td>
+<td>To suspend tracing:<br>
+suspend</td>
+</tr>
+<tr>
+<td>This trace option determines whether tracing is enabled for each thread.</td>
+<td>suspendcount</td>
+<td>&lt;count&gt;</td>
+<td>Start with all tracing turned on. Each thread stops tracing when it has had three suspendthis actions performed on it:<br>
+suspendcount=3</d>
+</tr>
+</table>
 
 ### Examples
 
