@@ -106,7 +106,8 @@ For more information about Health Center, use the help in the Health Center clie
 
 You can use a trace facility to help you diagnose problems in your applications and the runtime.
 By default, no trace options are active. You specify options by using the environment variable OMR_TRACE_OPTIONS. If OMR_TRACE_OPTIONS is not set, or has an empty value, tracing is disabled. For more information about the OMR_TRACE_OPTIONS environment variable, see the Options table below.
-You can print tracepoints to stderr at runtime by using the print or iprint options. To use the print or iprint options, you also need to specify the directory that contains the trace format .dat files in addition to the print option. By default, the .dat files have been installed in the /usr/local/bin directory:
+
+You can print tracepoints to stderr at runtime by using the print or iprint options. To use the print or iprint options, you also need to specify the directory that contains the *TraceFormat.dat files, in addition to the print option. By default, the .dat files have been installed in the /usr/local/bin directory:
 
     $ OMR_TRACE_OPTIONS=print=all:format=/usr/local/bin ./ruby -e 'print "Hello World\n"'
 
@@ -145,7 +146,7 @@ buffers={128k,nodynamic}</td>
 <tr>
 <td>Specify the directory where trace format .dat files are located. This value is needed to print tracepoints to stderr.</td>
 <td>format</td>
-<td>&lt;path&gt; where &lt;path&gt; is the location of *TraceFormat.dat files from OMR</td>
+<td>&lt;path&gt; where &lt;path&gt; is the location of .dat files from OMR</td>
 <td>Assuming .dat files are located in /usr/local/bin:<br>
 format=/usr/local/bin</td>
 </tr>
@@ -189,25 +190,11 @@ print=all</td>
 resume</td>
 </tr>
 <tr>
-<td>This trace option determines whether tracing is enabled for each thread when using the trigger action.</td>
-<td>resumecount</td>
-<td>&lt;count&gt;
-<td>Start with all tracing turned off. Each thread starts tracing when it has had three resumethis actions performed on it:<br>
-resumecount=3</td>
-</tr>
-<tr>
 <td>Suspends tracing globally (for all threads and all forms of tracing) but leaves tracepoints activated.</td>
 <td>suspend</td>
 <td>-</td>
 <td>To suspend tracing:<br>
 suspend</td>
-</tr>
-<tr>
-<td>This trace option determines whether tracing is enabled for each thread.</td>
-<td>suspendcount</td>
-<td>&lt;count&gt;</td>
-<td>Start with all tracing turned on. Each thread stops tracing when it has had three suspendthis actions performed on it:<br>
-suspendcount=3</d>
 </tr>
 </table>
 
