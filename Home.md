@@ -60,13 +60,13 @@ The agent and client communicate through an MQTT broker, which is not part of He
 ### To start monitoring:
 
 1. Set the following environment variables:  
-    export OMR_TRACE_OPTIONS=none  
-    export OMR_AGENT_OPTIONS=/usr/local/lib/healthcenter/healthcenter=/usr/local/lib/healthcenter/healthcenter.properties  
+    `export OMR_TRACE_OPTIONS=none`  
+    `export OMR_AGENT_OPTIONS=/usr/local/lib/healthcenter/healthcenter=/usr/local/lib/healthcenter/healthcenter.properties`
 
-    /usr/local/lib is the location where the Ruby + OMR libraries have been installed.
+    `/usr/local/lib` is the location where the Ruby + OMR libraries have been installed.
 
 2. (Optional) Customize the healthcenter.properties file.  
-For the MQTT broker host name, port, user name and password, refer to your broker documentation to find out where these values are set for the broker: The following properties are required:
+For the MQTT broker host name, port, user name and password, refer to your broker documentation to find out where these values are set for the broker. The following properties are required:
     * com.ibm.diagnostics.healthcenter.mqtt=on: enables the connector for the client and agent to communicate by using an MQTT broker.
     * com.ibm.diagnostics.healthcenter.mqtt.broker.host=host_name: the host name of the machine on which the MQTT broker is running. The default value is localhost.
     * com.ibm.diagnostics.healthcenter.mqtt.broker.port=port_number: the port number on which the MQTT broker is listening. The default value is 1883. This number should be the same as the port number that was published in the "docker run" command.
@@ -78,8 +78,8 @@ For the MQTT broker host name, port, user name and password, refer to your broke
     * com.ibm.diagnostics.healthcenter.mqtt.topic.namespace=topic_namspace: a prefix to add to the string that is used to identify your agent in the available agents list in the client. You can assign to this property the name of your machine, to help distinguish your agent from other agents that are running on different machines, but sharing the same MQTT broker.
     * com.ibm.diagnostics.healthcenter.mqtt.application.id=application_ID: a suffix to add to the string that is used to identify your agent in the available agents list in the client. You can assign to this property the name of your application, to help distinguish your agent from other agents that are running in different applications but sharing the same MQTT broker.
 
-3. Start your MQTT broker:
-    mosquitto &
+3. Start your MQTT broker:  
+    `mosquitto &`
 4. Start your application. The agent attempts to connect to the broker. If the connection is successful, you should see a message similar to the following:
 
     [Tue 21 Oct 2014 14:24:30 BST] com.ibm.diagnostics.healthcenter.mqtt INFO: Connected to broker localhost:1883
