@@ -202,7 +202,9 @@ Set the initial heap size to 64M, the maximum heap size to 1G and write verbose 
 
 ## Enabling the Just-in-Time (JIT) Compiler
 
-By default, the JIT compiler is not enabled so Ruby applications will run in the interpreter just like you're used to. To enable JIT compilation in the Ruby+OMR technology preview, use the environment variable OMR_JIT_OPTIONS as described below. The JIT compiler currently supports most, but not all, Ruby bytecodes so not all methods can be JIT compiled. The JIT compiler support is considered experimental at this point, and not all applications may be stable when the JIT compiler is enabled. The JIT compiler currently compiles methods synchronously, which means that Ruby code execution is paused when a method is being compiled. When the method finishes compiling, Ruby code execution resumes by invoking the compiled method and subsequent invocations to that method from either the interpreter or other compiled methods will also dispatch to the method's compiled code, though not yet directly (compiled method dispatch still shares CRuby runtime code paths with the interpreter).
+By default, the JIT compiler is not enabled so Ruby applications will run in the interpreter just like you're used to. To enable JIT compilation in the Ruby+OMR technology preview, use the environment variable OMR_JIT_OPTIONS as described below. The JIT compiler support is considered experimental at this point, and not all applications may be stable when the JIT compiler is enabled.
+
+The JIT compiler currently supports most, but not all, Ruby bytecodes so not all methods can be JIT compiled.  Method compilation is currently synchronous, which means that Ruby code execution is paused when a method is being compiled. When the method finishes compiling, Ruby code execution resumes by invoking the compiled method and subsequent invocations to that method from either the interpreter or other compiled methods will also dispatch to the method's compiled code, though not yet directly (compiled method dispatch still shares CRuby runtime code paths with the interpreter). When the JIT is enabled, a shared library called librbjit.so will be loaded into the Ruby process.
 
 The JIT compiler is disabled by default unless the OMR_JIT_OPTIONS environment variable has been set. Enable JIT compilation by setting:
 
@@ -222,8 +224,11 @@ If this method is successfully compiled, a line will be displayed:
 
 The address after the is the instruction address for the entry point for the compiled method; it will be used transparently when dispatching subsequent invocations to this method. The time (27.341ms) is how long the method took to compile, and "cold" reflects the optimization strategy being used, which is currently always called "cold".
 This verbose output can also be directed to a file using the following option:
- export OMR_JIT_OPTIONS="-Xjit:verbose,vlog=<filename>"
-The ruby command's process ID will be appended to the filename provided
+
+    export OMR_JIT_OPTIONS="-Xjit:verbose,vlog=<filename>"
+
+The ruby command's process ID will be appended to the filename provided.
+
 The default invocation count used to select methods for JIT compilation is 1000. If you would like to experiment a different count, you can use the count option:
 
     export OMR_JIT_OPTIONS="-Xjit:count=N"
