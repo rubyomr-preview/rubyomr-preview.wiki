@@ -29,22 +29,22 @@ The Ruby+OMR Technology preview is a medium to facilitate communicating with the
 
 The rest of this manual describes how to get going with the Ruby + OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3 and rails GEMs installed.
 
-To start you need to set yourself up to run Docker images.  You can follow the instructions here:
+To start you need to set yourself up to run Docker images.  You can follow the instructions here:  
     http://docs.docker.com/engine/installation/
 
-Once you have Docker set up you can pull our image from Docker hub with the following command:
-    $ docker pull rubyomrpreview/rubyomrpreview
+Once you have Docker set up you can pull our image from Docker hub with the following command:  
+    `$ docker pull rubyomrpreview/rubyomrpreview`
 
-Now that you have successfully downloaded the image you are ready to run it with the following command:
-    $ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash
+Now that you have successfully downloaded the image you are ready to run it with the following command:  
+    `$ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash`
 
 (The port-publishing option "-p 1883:1883" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Center.)
 
-You are now running in an Ubuntu 15.10 image. To verify that the correct rubyomr-preview version of Ruby is on the path, use the command:
-    $ ruby --version
+You are now running in an Ubuntu 15.10 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
+    `$ ruby --version`
 
 The output from this command should be:
-    ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]
+    `ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]`
 
 ## Monitoring Ruby Applications Using Health Center
 
