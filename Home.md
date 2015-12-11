@@ -27,7 +27,7 @@ The Ruby+OMR Technology preview is a medium to facilitate communicating with the
 
 ## Getting Started
 
-The rest of this manual describes how to get going with the Ruby + OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3 and rails GEMs installed.
+The rest of this manual describes how to get going with the Ruby+OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3 and rails GEMs installed.
 
 To start you need to set yourself up to run Docker images.  You can follow the instructions here:  
     http://docs.docker.com/engine/installation/
@@ -63,7 +63,7 @@ The agent and client communicate through an MQTT broker, which is not part of He
     `export OMR_TRACE_OPTIONS=none`  
     `export OMR_AGENT_OPTIONS=/usr/local/lib/healthcenter/healthcenter=/usr/local/lib/healthcenter/healthcenter.properties`
 
-    `/usr/local/lib` is the location where the Ruby + OMR libraries have been installed.
+    `/usr/local/lib` is the location where the Ruby+OMR libraries have been installed.
 
 2. (Optional) Customize the healthcenter.properties file.  
 For the MQTT broker host name, port, user name and password, refer to your broker documentation to find out where these values are set for the broker. The following properties are required:
@@ -210,9 +210,9 @@ The environment variable OMR_GC_OPTIONS enables you to configure the OMR Garbage
 
 ### Options
 
--Xms<value> - Specifies the initial amount of memory the Ruby + OMR VM vm will consume.  By default the value is 4M
+-Xms<value> - Specifies the initial amount of memory the Ruby+OMR VM vm will consume.  By default the value is 4M
 
--Xmx<value> - Specifies the maximum amount of memory the Ruby + OMR VM vm will consume.  By default the value is 1G
+-Xmx<value> - Specifies the maximum amount of memory the Ruby+OMR VM vm will consume.  By default the value is 1G
 
 -Xverbosegclog:<filename> - Causes verbose GC output to be written to <filename>
     If the <filename> cannot be found, it will try to create the file, and then continue as normal if it is successful. If it cannot create the file it will redirect the output to stderr.  
