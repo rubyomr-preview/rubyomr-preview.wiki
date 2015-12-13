@@ -13,7 +13,7 @@ The OMR project is a soon-to-be open source project initiated by IBM to build re
 
 IBM has been recently working to distill the core technology from this JVM to create components that can be used to build all kinds of different language runtimes, free of the requirements of Java semantics. It hasn’t been easy, and we’re still not quite done, but soon these components will become available in an open source project at the Eclipse foundation.
 
-We are calling the collection of these reusable language runtime components “OMR”. OMR has been used as a few different acronyms, but now it is simply a name; the letters do not stand for anything.
+We are calling the collection of these reusable language runtime components “OMR”. OMR has been used as a few different acronyms in the past, but it is now simply a name; the letters do not stand for anything.
 
 ## What is Ruby+OMR?
 
@@ -21,7 +21,7 @@ One of our internal proof points, to make sure the OMR technology really could w
 
 This technology preview release represents the current state of our Ruby+OMR proof point and we look forward to hearing what you think about it! 
 
-Our longer term goal is for the community to help us structure the changes we've made to the Ruby runtime to maximize the benefit and so that they are acceptable for contribution to CRuby. We will not maintain the Ruby+OMR Technology Preview as a CRuby fork, although we will make updates to it over time as more OMR source code becomes available, or to address / accommodate feedback we get from the CRuby community. As we update the technology, we'll also update this documentation and bump the release number ("r<N>") in the "ruby --version" output (see "Getting Started", below).
+Our longer term goal is for the community to help us structure the changes we've made to the Ruby runtime to maximize the benefit and so that they are acceptable for contribution to CRuby. We will not maintain the Ruby+OMR Technology Preview as a CRuby fork, although we will make updates to it over time as more OMR source code becomes available, or to address / accommodate feedback we get from the CRuby community. As we update the technology, we'll also update this documentation and bump the release number `r<N>` in the `ruby --version` output (see "Getting Started" section, below).
 
 The Ruby+OMR Technology preview is a medium to facilitate communicating with the Ruby community.
 
@@ -38,12 +38,12 @@ Once you have Docker set up you can pull our image from Docker hub with the foll
 Now that you have successfully downloaded the image you are ready to run it with the following command:  
     `$ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash`
 
-(The port-publishing option "-p 1883:1883" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Center.)
+(The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Center.)
 
 You are now running in an Ubuntu 15.10 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
     `$ ruby --version`
 
-The output from this command should be:
+The output from this command should be:  
     `ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]`
 
 ## Monitoring Ruby Applications Using Health Center
@@ -55,7 +55,7 @@ Health Center consists of the following parts:
 * An agent which runs in the same environment as your application and collects data. An agent is already included in the Ruby+OMR Technology Preview.
 * A client which connects to the agent to retrieve and display the data. You must download and install the client, as described in http://www.ibm.com/developerworks/java/jdk/tools/healthcenter/.
 
-The agent and client communicate through an MQTT broker, which is not part of Health Center. The Mosquitto MQTT broker has been pre-installed in the Docker image.
+The agent and client communicate through an MQTT broker, which is not part of Health Center. The [Mosquitto MQTT broker](http://mosquitto.org) has been pre-installed in the Docker image.
 
 ### To start monitoring:
 
@@ -67,28 +67,28 @@ The agent and client communicate through an MQTT broker, which is not part of He
 
 2. (Optional) Customize the healthcenter.properties file.  
 For the MQTT broker host name, port, user name and password, refer to your broker documentation to find out where these values are set for the broker. The following properties are required:
-    * com.ibm.diagnostics.healthcenter.mqtt=on: enables the connector for the client and agent to communicate by using an MQTT broker.
-    * com.ibm.diagnostics.healthcenter.mqtt.broker.host=host_name: the host name of the machine on which the MQTT broker is running. The default value is localhost.
-    * com.ibm.diagnostics.healthcenter.mqtt.broker.port=port_number: the port number on which the MQTT broker is listening. The default value is 1883. This number should be the same as the port number that was published in the "docker run" command.
-    * com.ibm.diagnostics.healthcenter.mqtt.broker.user=user_name: the user name for the MQTT broker.
-    * com.ibm.diagnostics.healthcenter.mqtt.broker.pass=password: the password for the MQTT broker.  
+    * `com.ibm.diagnostics.healthcenter.mqtt=on` : enables the connector for the client and agent to communicate by using an MQTT broker.
+    * `com.ibm.diagnostics.healthcenter.mqtt.broker.host=host_name` : the host name of the machine on which the MQTT broker is running. The default value is localhost.
+    * `com.ibm.diagnostics.healthcenter.mqtt.broker.port=port_number` : the port number on which the MQTT broker is listening. The default value is 1883. This number should be the same as the port number that was published in the "docker run" command.
+    * `com.ibm.diagnostics.healthcenter.mqtt.broker.user=user_name` : the user name for the MQTT broker.
+    * `com.ibm.diagnostics.healthcenter.mqtt.broker.pass=password` : the password for the MQTT broker.  
 
     The following properties are optional:
-    * com.ibm.diagnostics.healthcenter.logging.level=none|warning|info|fine|finest|debug: the level of messages output by the agent. The default is info. These messages show when the agent connects to the MQTT broker, when it loses a connection, and when it reconnects if the broker restarts.
-    * com.ibm.diagnostics.healthcenter.mqtt.topic.namespace=topic_namspace: a prefix to add to the string that is used to identify your agent in the available agents list in the client. You can assign to this property the name of your machine, to help distinguish your agent from other agents that are running on different machines, but sharing the same MQTT broker.
-    * com.ibm.diagnostics.healthcenter.mqtt.application.id=application_ID: a suffix to add to the string that is used to identify your agent in the available agents list in the client. You can assign to this property the name of your application, to help distinguish your agent from other agents that are running in different applications but sharing the same MQTT broker.
+    * `com.ibm.diagnostics.healthcenter.logging.level=none|warning|info|fine|finest|debug` : the level of messages output by the agent. The default is info. These messages show when the agent connects to the MQTT broker, when it loses a connection, and when it reconnects if the broker restarts.
+    * `com.ibm.diagnostics.healthcenter.mqtt.topic.namespace=topic_namespace` : a prefix to add to the string that is used to identify your agent in the available agents list in the client. You can assign to this property the name of your machine, to help distinguish your agent from other agents that are running on different machines, but sharing the same MQTT broker.
+    * `com.ibm.diagnostics.healthcenter.mqtt.application.id=application_ID` : a suffix to add to the string that is used to identify your agent in the available agents list in the client. You can assign to this property the name of your application, to help distinguish your agent from other agents that are running in different applications but sharing the same MQTT broker.
 
 3. Start your MQTT broker:  
     `mosquitto &`
 4. Start your application. The agent attempts to connect to the broker. If the connection is successful, you should see a message similar to the following:
 
-    [Tue 21 Oct 2014 14:24:30 BST] com.ibm.diagnostics.healthcenter.mqtt INFO: Connected to broker localhost:1883
+    `[Tue 21 Oct 2014 14:24:30 BST] com.ibm.diagnostics.healthcenter.mqtt INFO: Connected to broker localhost:1883`
 
 5. Start the Health Center client.
 6. In the Health Center client, click File > New Connection.... A connection wizard is displayed.
 7. Click Next.
 8. Click the MQTT tab.
-9. Specify the host name and port number. The host name is the name of the Docker host. The port number is the value of the host port that was passed to the "docker run" command (1883 in the example above).
+9. Specify the host name and port number. The host name is the name of the Docker host. The port number is the value of the host port that was passed to the "'docker run'" command (1883 in the example above).
 10. If you want a secure connection, select the appropriate option and provide the required credentials. The user name and password must match the properties that you set earlier in the healthcenter.properties file.
 11. Click Next to search for available agents, then select one from the list of agents that were found by the client.
 12. Click Finish to connect to the selected agent.
@@ -105,19 +105,19 @@ For more information about Health Center, use the help in the Health Center clie
 ## Tracing Ruby Applications and the Ruby Runtime
 
 You can use a trace facility to help you diagnose problems in your applications and the runtime.
-By default, no trace options are active. You specify options by using the environment variable OMR_TRACE_OPTIONS. If OMR_TRACE_OPTIONS is not set, or has an empty value, tracing is disabled. For more information about the OMR_TRACE_OPTIONS environment variable, see the Options table below.
+By default, no trace options are active. You specify options by using the environment variable `OMR_TRACE_OPTIONS`. If `OMR_TRACE_OPTIONS` is not set, or has an empty value, tracing is disabled. For more information about the `OMR_TRACE_OPTIONS` environment variable, see the Options table below.
 
-You can print tracepoints to stderr at runtime by using the print or iprint options. To use the print or iprint options, you also need to specify the directory that contains the *TraceFormat.dat files, in addition to the print option. By default, the .dat files have been installed in the /usr/local/bin directory:
+You can print tracepoints to stderr at runtime by using the `print` or `print` options. To use the `print` or `print` options, you also need to specify the directory that contains the `*TraceFormat.dat` files, in addition to the `print` option. By default, the `.dat` files have been installed in the `/usr/local/bin directory`:
 
     $ OMR_TRACE_OPTIONS=print=all:format=/usr/local/bin ./ruby -e 'print "Hello World\n"'
 
-Note: If the trace engine can't find the formatting data for a tracepoint that it is attempting to print, the trace engine skips the tracepoint. Omitting the format= parameter does not cause trace to fail or display an error message, but you won't see any output.
+Note: If the trace engine can't find the formatting data for a tracepoint that it is attempting to print, the trace engine skips the tracepoint. Omitting the `format=` parameter does not cause trace to fail or display an error message, but you won't see any output.
 
-Tracepoints are currently available for the following OMR components: avl, hashtable, j9thr, j9utilcore, omrmm, omrport, omrti, and pool.
+Tracepoints are currently available for the following OMR components: `all`, `hash table`, `j9thr`, `j9utilcore`, `omrmm`, `omrport`, `omrti`, and `pool`. Over time, the `j9` component names will be migrated to `omr` component names.
 
 ### Options
 
-You can use the environment variable OMR_TRACE_OPTIONS to specify trace options:
+You can use the environment variable `OMR_TRACE_OPTIONS` to specify trace options:
 
     OMR_TRACE_OPTIONS=[[&lt;key&gt;[=&lt;value&gt;]][:<key>[=<value>]]*]
         Replace <key> and <value> with the required information.  
@@ -200,13 +200,13 @@ suspend</td>
 
 ### Examples
 
-The following example specifies trace options that route trace output to stderr:
+The following example specifies trace options that route trace output to `stderr`:
 
     OMR_TRACE_OPTIONS=format=/usr/local/bin:print=all
 
 ## Configuring the Garbage Collector (GC)
 
-The environment variable OMR_GC_OPTIONS enables you to configure the OMR Garbage Collector. Currently you can configure the heap size and verbose GC output.
+The environment variable `OMR_GC_OPTIONS` enables you to configure the OMR Garbage Collector. Currently you can configure the heap size and verbose GC output.
 
 ### Options
 
@@ -214,11 +214,11 @@ The environment variable OMR_GC_OPTIONS enables you to configure the OMR Garbage
 
 -Xmx<value> - Specifies the maximum amount of memory the Ruby+OMR VM vm will consume.  By default the value is 1G
 
--Xverbosegclog:<filename> - Causes verbose GC output to be written to <filename>
-    If the <filename> cannot be found, it will try to create the file, and then continue as normal if it is successful. If it cannot create the file it will redirect the output to stderr.  
+-Xverbosegclog:<filename> - Causes verbose GC output to be written to `<filename>`
+    If the `<filename>` cannot be found, it will try to create the file, and then continue as normal if it is successful. If it cannot create the file it will redirect the output to stderr.  
     Verbose GC output can be visualized using the Eclipse Garbage Collection Memory Visualizer (GCMV)  
-    You can use stdout and stderr as <filename> if you would like the output directed to the console.  
-    The following tokens can be used in <filename>  
+    You can use `stdout` and `stderr` as `<filename>` if you would like the output directed to the console.  
+    The following tokens can be used in `<filename>`  
     `Token    Description`  
     `%Y    Year (4 digits)`  
     `%y    Year (2 digits)`  
@@ -231,21 +231,21 @@ The environment variable OMR_GC_OPTIONS enables you to configure the OMR Garbage
 
 ### Examples
 
-Set the initial and maximum heap size to 1G and writes verbose GC output to stderr:
+Set the initial and maximum heap size to 1G and writes verbose GC output to `stderr` :
 
     OMR_GC_OPTIONS="-Xms1g -Xmx1g -Xverbosegclog:stderr"
 
-Set the initial heap size to 64M, the maximum heap size to 1G and write verbose GC output to a filename containing the current time stamp and process ID.
+Set the initial heap size to 64M, the maximum heap size to 1G and write verbose GC output to a file called `verbosegc` with the current time stamp and process ID appended :
 
     OMR_GC_OPTIONS="-Xms64m -Xmx128m -Xverbosegclog:verbosegc.%Y%m%d.%H%M%S.%pid.txt"
 
 ## Enabling the Just-in-Time (JIT) Compiler
 
-By default, the JIT compiler is not enabled so Ruby applications will run in the interpreter just like you're used to. To enable JIT compilation in the Ruby+OMR technology preview, use the environment variable OMR_JIT_OPTIONS as described below. The JIT compiler support is considered experimental at this point, and not all applications may be stable when the JIT compiler is enabled.
+By default, the JIT compiler is not enabled so Ruby applications will run in the interpreter just like you're used to. To enable JIT compilation in the Ruby+OMR technology preview, use the environment variable `OMR_JIT_OPTIONS` as described below. The JIT compiler support is considered experimental at this point, and not all applications may be stable when the JIT compiler is enabled.
 
 The JIT compiler currently supports most, but not all, Ruby bytecodes so not all methods can be JIT compiled.  Method compilation is currently synchronous, which means that Ruby code execution is paused when a method is being compiled. When the method finishes compiling, Ruby code execution resumes by invoking the compiled method and subsequent invocations to that method from either the interpreter or other compiled methods will also dispatch to the method's compiled code, though not yet directly (compiled method dispatch still shares CRuby runtime code paths with the interpreter). When the JIT is enabled, a shared library called librbjit.so will be loaded into the Ruby process.
 
-The JIT compiler is disabled by default unless the OMR_JIT_OPTIONS environment variable has been set. Enable JIT compilation by setting:
+The JIT compiler is disabled by default unless the `OMR_JIT_OPTIONS` environment has been set. Enable JIT compilation by setting:
 
     export OMR_JIT_OPTIONS="-Xjit"
 
@@ -268,12 +268,12 @@ This verbose output can also be directed to a file using the following option:
 
 The ruby command's process ID will be appended to the filename provided.
 
-The default invocation count used to select methods for JIT compilation is 1000. If you would like to experiment a different count, you can use the count option:
+The default invocation count used to select methods for JIT compilation is 1000. If you would like to experiment with a different count, you can use the count option:
 
     export OMR_JIT_OPTIONS="-Xjit:count=N"
 
-The value N can be any (but typically a small) integer. Because methods are compiled synchronously, lower count values do not always mean performance will improve. Using count 0 will force the JIT compiler to compile as many methods as it can, but that does not always provide the fastest performance especially when using frameworks that repeatedly generate Ruby methods on-the-fly.
+The value `N` can be any (but typically a small) integer. Because methods are compiled synchronously, lower count values do not always mean performance will improve. Using `count=0` will force the JIT compiler to compile as many methods as it can, but that does not always provide the fastest performance, especially when using frameworks that repeatedly generate new Ruby methods on-the-fly. We have usually used low counts (<= 10) rather than zero to avoid effort spent compiling methods that won't run enough to produce a pay back.
 
-To run without the JIT compiler enabled, the OMR_JIT_OPTIONS environment variable must be unset. If the OMR_JIT_OPTIONS environment variable is set to an invalid string, the JIT compiler will fail to initialize and the following output will be displayed before the ruby command aborts, as it does for any fatal error:
+To run without the JIT compiler enabled, the `OMR_JIT_OPTIONS` environment variable must be unset. If the `OMR_JIT_OPTIONS` environment variable is set to an invalid string, the JIT compiler will fail to initialize and the following output will be displayed before the ruby command aborts, as it does for any fatal error:
 
     [FATAL] invalid OMR_JIT_OPTIONS <[invalid_option]>
