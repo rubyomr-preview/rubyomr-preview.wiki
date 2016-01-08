@@ -107,7 +107,7 @@ For more information about Health Center, use the help in the Health Center clie
 You can use a trace facility to help you diagnose problems in your applications and the runtime.
 By default, no trace options are active. You specify options by using the environment variable `OMR_TRACE_OPTIONS`. If `OMR_TRACE_OPTIONS` is not set, or has an empty value, tracing is disabled. For more information about the `OMR_TRACE_OPTIONS` environment variable, see the Options table below.
 
-You can print tracepoints to stderr at runtime by using the `print` or `print` options. To use the `print` or `print` options, you also need to specify the directory that contains the `*TraceFormat.dat` files, in addition to the `print` option. By default, the `.dat` files have been installed in the `/usr/local/bin directory`:
+You can print tracepoints to stderr at runtime by using the `print` or `iprint` options. To use the `print` or `iprint` options, you also need to specify the directory that contains the `*TraceFormat.dat` files, in addition to the `print` option. By default, the `.dat` files have been installed in the `/usr/local/bin directory`:
 
     $ OMR_TRACE_OPTIONS=print=all:format=/usr/local/bin ./ruby -e 'print "Hello World\n"'
 
