@@ -7,6 +7,10 @@ Welcome to the Ruby+OMR Technology Preview! The OMR team put this preview togeth
 
 This preview is not intended to become “another” Ruby runtime with its own community. Our sincerest hope is that this preview facilitates us working with and within the existing CRuby community to integrate those parts of OMR that the Ruby community finds beneficial.
 
+Platform support:
+* Ubuntu 15.10 Linux on x86, 64-bit
+* ClefOS 7.1 Linux on Z, 64-bit
+
 ## What is OMR?
 
 The OMR project is a soon-to-be open source project initiated by IBM to build reusable and easily consumable core components for building all kinds of language runtimes. The components come originally from the IBM J9 Java Virtual Machine, an enterprise class JVM implementation reflecting hundreds of person years of development effort. J9 has been the core Java runtime for the IBM Developer Kit for Java since 2005.
@@ -19,7 +23,7 @@ We are calling the collection of these reusable language runtime components “O
 
 One of our internal proof points, to make sure the OMR technology really could work in runtimes other than Java, was to try it out ourselves with (among other languages) Ruby. We added monitoring, garbage collection, and Just In Time (JIT) compilation technologies from the OMR project into Ruby 2.2.3. We tried to maintain compatibility with our changes, so that most Ruby applications and extensions should work just fine, although it *is* a preview and something for people to play around with. We do not recommend using this runtime in production.
 
-This technology preview release represents the current state of our Ruby+OMR proof point and we look forward to hearing what you think about it! 
+This technology preview release represents the current state of our Ruby+OMR proof point and we look forward to hearing what you think about it! You can try it out on Linux on x86, or Linux on Z (IBM mainframes).
 
 Our longer term goal is for the community to help us structure the changes we've made to the Ruby runtime to maximize the benefit and so that they are acceptable for contribution to CRuby. We will not maintain the Ruby+OMR Technology Preview as a CRuby fork, although we will make updates to it over time as more OMR source code becomes available, or to address / accommodate feedback we get from the CRuby community. As we update the technology, we'll also update this documentation and bump the release number `r<N>` in the `ruby --version` output (see "Getting Started" section, below).
 
@@ -29,22 +33,52 @@ The Ruby+OMR Technology preview is a medium to facilitate communicating with the
 
 The rest of this manual describes how to get going with the Ruby+OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3 and rails GEMs installed.
 
-To start you need to set yourself up to run Docker images.  You can follow the instructions here:  
-    http://docs.docker.com/engine/installation/
+1. To start you need to set yourself up to run Docker images. If you do not already have docker installed, follow these directions to get started:
 
-Once you have Docker set up you can pull our image from Docker hub with the following command:  
-    `$ docker pull rubyomrpreview/rubyomrpreview`
+   [Installing docker - Linux on x86](http://docs.docker.com/engine/installation/)
 
-Now that you have successfully downloaded the image you are ready to run it with the following command:  
-    `$ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash`
+   [Installing docker - Linux on Z](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 
-(The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Center.)
+2. Download the rubyomrpreview docker image from Box.com with the command:
 
-You are now running in an Ubuntu 15.10 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
-    `$ ruby --version`
+    For Linux on x86:
 
-The output from this command should be:  
-    `ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]`
+        $ wget https://ibm.box.com/shared/static/0yxvz73617z7qozkl77h9hbso7rc01fk.tgz -O rubyomrpreview-x86_64.tgz
+
+    For Linux on Z:
+
+        $ wget https://ibm.box.com/shared/static/dklog0bq7m7c1fg5i9crvvcvfevgik20.tgz -O rubyomrpreview-s390x.tgz
+
+3. Load the docker image locally:
+
+    For Linux on x86:
+
+        $ docker load -i rubyomrpreview-x86_64.tgz
+
+    For Linux on Z:
+
+        $ docker load -i rubyomrpreview-s390x.tgz
+
+4. Now that you have successfully downloaded the image you are ready to run it with the following command (all platforms):  
+
+        $ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash
+
+    (The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Centre or if you are not running the message broker inside the container).
+
+    For Linux on x86, you are now running in an Ubuntu 15.10 image. For Linux on Z, you are now running inside a ClefOS 7.1 image.
+
+5. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
+
+        $ ruby --version
+
+    For Linux on x86 64-bit, the output should look like:
+
+        ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]
+
+
+    For Linux on Z 64-bit, the output should look like:
+
+        ruby 2.2.3p97 (OMR Preview r1) (2015-04-14) [s390x-linux]
 
 ## Monitoring Ruby Applications Using Health Center
 
@@ -55,7 +89,7 @@ Health Center consists of the following parts:
 * An agent which runs in the same environment as your application and collects data. An agent is already included in the Ruby+OMR Technology Preview.
 * A client which connects to the agent to retrieve and display the data. You must download and install the client, as described in http://www.ibm.com/developerworks/java/jdk/tools/healthcenter/.
 
-The agent and client communicate through an MQTT broker, which is not part of Health Center. The [Mosquitto MQTT broker](http://mosquitto.org) has been pre-installed in the Docker image.
+The agent and client communicate through an MQTT broker, which is not part of Health Center. The [Mosquitto MQTT broker](http://mosquitto.org) has been pre-installed in the Linux on x86 Docker image, but has not been installed in the Linux on Z Docker image (for the Z platform, it makes more sense to start the broker on another machine and specify the broker machine's host name and the port to use in the `healthcenter.properties` file as described in the next section).
 
 ### To start monitoring:
 
@@ -69,7 +103,7 @@ The agent and client communicate through an MQTT broker, which is not part of He
 For the MQTT broker host name, port, user name and password, refer to your broker documentation to find out where these values are set for the broker. The following properties are required:
     * `com.ibm.diagnostics.healthcenter.mqtt=on` : enables the connector for the client and agent to communicate by using an MQTT broker.
     * `com.ibm.diagnostics.healthcenter.mqtt.broker.host=host_name` : the host name of the machine on which the MQTT broker is running. The default value is localhost.
-    * `com.ibm.diagnostics.healthcenter.mqtt.broker.port=port_number` : the port number on which the MQTT broker is listening. The default value is 1883. This number should be the same as the port number that was published in the "docker run" command.
+    * `com.ibm.diagnostics.healthcenter.mqtt.broker.port=port_number` : the port number on which the MQTT broker is listening. The default value is 1883. This number should be the same as the port number that was published in the "docker run" command if the broker is running inside the container.
     * `com.ibm.diagnostics.healthcenter.mqtt.broker.user=user_name` : the user name for the MQTT broker.
     * `com.ibm.diagnostics.healthcenter.mqtt.broker.pass=password` : the password for the MQTT broker.  
 
