@@ -10,6 +10,7 @@ This preview is not intended to become “another” Ruby runtime with its own c
 Platform support:
 * Ubuntu 15.10 Linux on x86, 64-bit
 * ClefOS 7.1 Linux on Z, 64-bit
+* Ubuntu 14.04 Linux on OpenPOWER, 64-bit
 
 ## What is OMR?
 
@@ -23,7 +24,7 @@ We are calling the collection of these reusable language runtime components “O
 
 One of our internal proof points, to make sure the OMR technology really could work in runtimes other than Java, was to try it out ourselves with (among other languages) Ruby. We added monitoring, garbage collection, and Just In Time (JIT) compilation technologies from the OMR project into Ruby 2.2.3. We tried to maintain compatibility with our changes, so that most Ruby applications and extensions should work just fine, although it *is* a preview and something for people to play around with. We do not recommend using this runtime in production.
 
-This technology preview release represents the current state of our Ruby+OMR proof point and we look forward to hearing what you think about it! You can try it out on Linux on x86, or Linux on Z (IBM mainframes).
+This technology preview release represents the current state of our Ruby+OMR proof point and we look forward to hearing what you think about it! You can try it out on Linux on x86, Linux on Z (IBM mainframes), or Linux on OpenPOWER.
 
 Our longer term goal is for the community to help us structure the changes we've made to the Ruby runtime to maximize the benefit and so that they are acceptable for contribution to CRuby. We will not maintain the Ruby+OMR Technology Preview as a CRuby fork, although we will make updates to it over time as more OMR source code becomes available, or to address / accommodate feedback we get from the CRuby community. As we update the technology, we'll also update this documentation and bump the release number `r<N>` in the `ruby --version` output (see "Getting Started" section, below).
 
@@ -31,54 +32,89 @@ The Ruby+OMR Technology preview is a medium to facilitate communicating with the
 
 ## Getting Started
 
-The rest of this manual describes how to get going with the Ruby+OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3 and rails GEMs installed.
+The rest of this manual describes how to get going with the Ruby+OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3, pg, and rails GEMs installed.
 
-1. To start you need to set yourself up to run Docker images. If you do not already have docker installed, follow these directions to get started:
+The directions are very similar for different platforms, but we have provided directions for each platform separately below. Please see the appropriate section below if you're working on Linux on X86, Linux on Z, or Linux on OpenPOWER. After following the directions, you can read the following sections to learn how to activate the various OMR capabilities within the Ruby+OMR Technology Preview.
+
+### Linux on x86 64-bit
+
+1. If you do not already have docker installed, follow these directions to get started:
 
    [Installing docker - Linux on x86](http://docs.docker.com/engine/installation/)
 
+2. Download the rubyomrpreview docker image from Box.com with the command:
+
+        $ wget https://ibm.box.com/shared/static/1vlbbf3w6g8usthf91p40m3t1x8hd5hs.tgz -O rubyomrpreview-x86_64.tgz
+
+3. Load the docker image locally:
+
+        $ docker load -i rubyomrpreview-x86_64.tgz
+
+4. Now that you have successfully downloaded the image you are ready to run it:  
+
+        $ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash
+
+    (The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Centre or if you are not running the broker inside the container).
+
+5. You are now running in an Ubuntu 15.10 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
+
+        $ ruby --version
+        ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]
+
+6. You're ready to go!
+
+### Linux on Z 64-bit
+
+1. If you do not already have docker installed, follow these directions to get started:
    [Installing docker - Linux on Z](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 
 2. Download the rubyomrpreview docker image from Box.com with the command:
 
-    For Linux on x86:
-
-        $ wget https://ibm.box.com/shared/static/0yxvz73617z7qozkl77h9hbso7rc01fk.tgz -O rubyomrpreview-x86_64.tgz
-
-    For Linux on Z:
-
-        $ wget https://ibm.box.com/shared/static/dklog0bq7m7c1fg5i9crvvcvfevgik20.tgz -O rubyomrpreview-s390x.tgz
+        $ wget https://ibm.box.com/shared/static/1bzikt7fmfdejpvp4zqglnss64tcwls2.tgz -O rubyomrpreview-s390x.tgz
 
 3. Load the docker image locally:
 
-    For Linux on x86:
-
-        $ docker load -i rubyomrpreview-x86_64.tgz
-
-    For Linux on Z:
-
         $ docker load -i rubyomrpreview-s390x.tgz
 
-4. Now that you have successfully downloaded the image you are ready to run it with the following command (all platforms):  
+4. Now that you have successfully downloaded the image you are ready to run it:  
 
         $ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash
 
-    (The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Centre or if you are not running the message broker inside the container).
+    (The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Centre or if you are not running the broker inside the container).
 
-    For Linux on x86, you are now running in an Ubuntu 15.10 image. For Linux on Z, you are now running inside a ClefOS 7.1 image.
-
-5. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
+5. You are now running inside a ClefOS 7.1 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
 
         $ ruby --version
-
-    For Linux on x86 64-bit, the output should look like:
-
-        ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]
-
-
-    For Linux on Z 64-bit, the output should look like:
-
         ruby 2.2.3p97 (OMR Preview r1) (2015-04-14) [s390x-linux]
+
+6. You're ready to go!
+
+### Linux on OpenPOWER 64-bit
+
+1. If you do not already have docker installed, follow these directions to get started:
+
+   [Installing Docker for Linux on OpenPOWER](https://www.ibm.com/developerworks/library/l-docker/)
+
+2. Download the rubyomrpreview docker image from Box.com with the command:
+
+        $ wget https://ibm.box.com/shared/static/hdqgfvvnnq1idf6qvlsv9r0rw5dzwbhc.tgz -O rubyomrpreview-powerpc64le.tgz
+
+3. Load the docker image locally:
+
+        $ docker load -i rubyomrpreview-powerpc64le.tgz
+
+4. Now that you have successfully downloaded the image you are ready to run it:  
+
+        $ docker run -p 1883:1883 -it rubyomrpreview/rubyomrpreview /bin/bash
+
+    (The port-publishing option "`-p 1883:1883`" is needed to enable monitoring Ruby applications using Health Center. You can omit this option if you don't want to use Health Centre or if you are not running the broker inside the container).
+
+5.  You are now running inside a Ubuntu 14.04 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
+
+        $ ruby --version
+        ruby 2.2.3p97 (OMR Preview r1) (2015-04-14) [powerpc64le-linux]
+
+6. You're ready to go!
 
 ## Monitoring Ruby Applications Using Health Center
 
