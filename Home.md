@@ -1,40 +1,112 @@
-# Ruby+OMR Technology Preview User's Guide
+# Ruby + OMR Technology Preview User's Guide
 
-Welcome to the Ruby+OMR Technology Preview! The OMR team put this preview together to show how the OMR technology could be integrated into CRuby. We are releasing this technology preview for a couple of reasons:
+Welcome to the Ruby + OMR Technology Preview! The Eclipse OMR team put this preview together to show how the Eclipse OMR technology could be integrated into Ruby. We are releasing this technology preview for a couple of reasons:
 
-1. So that people can try out the OMR technology in Ruby
-2. To get feedback on how OMR was integrated into Ruby
+1. So that people can try out the Eclipse OMR technology in Ruby
+2. To get feedback on how Eclipse OMR was integrated into Ruby
 
-This preview is not intended to become “another” Ruby runtime with its own community. Our sincerest hope is that this preview facilitates us working with and within the existing CRuby community to integrate those parts of OMR that the Ruby community finds beneficial.
+This preview is not intended to become “another” Ruby runtime with its own community. Our sincerest hope is that this preview facilitates us working with and within the existing Ruby community to integrate those parts of OMR that the Ruby community finds beneficial.
 
-Platform support:
-* Ubuntu 15.10 Linux on x86, 64-bit
-* ClefOS 7.1 Linux on Z, 64-bit
-* Ubuntu 14.04 Linux on OpenPOWER, 64-bit
+## What is “OMR” ?
 
-## What is OMR?
+The [Eclipse OMR project](https://github.com/eclipse/omr) is an open source community growing around
+reusable and easily consumable core components (like thread library, platform abstraction library, garbage
+collector, etc.) for building all kinds of language runtimes, from Java to Ruby to Smalltalk and beyond.
+Many of the components were contributed by IBM from the IBM J9 Java Virtual Machine (JVM), an enterprise
+class JVM implementation representing hundreds of person years of development creating scalable, high
+performance runtime technology. But going forward, this open project is accepting contributions
+from anyone.
 
-The OMR project is a soon-to-be open source project initiated by IBM to build reusable and easily consumable core components for building all kinds of language runtimes. The components come originally from the IBM J9 Java Virtual Machine, an enterprise class JVM implementation reflecting hundreds of person years of development effort. J9 has been the core Java runtime for the IBM Developer Kit for Java since 2005.
+The OMR components have 3 features that distinguish the Eclipse OMR project from other projects that aim to
+reuse technology for building language runtimes: 1) OMR has no language semantics, 2) OMR is not a
+language runtime, and 3) OMR components can be consumed by any language runtime. The first two features
+distinguish OMR from efforts to implement languages on top of a mature language runtime like the Java Virtual
+Machine (by implementing in Java) or the CoreCLR project (by implementing via CLR bytecodes). Both
+these other efforts require mapping a language's semantics into the semantics of another language (either
+Java or CLR). In contrast, OMR components can be brought into an existing language runtime with its
+own bytecode set and bytecode semantics (or abstract syntax tree semantics). OMR can therefore be
+used to build any kind of language runtime, free from the influence of Java or another language's semantics.
 
-IBM has been recently working to distill the core technology from this JVM to create components that can be used to build all kinds of different language runtimes, free of the requirements of Java semantics. It hasn’t been easy, and we’re still not quite done, but soon these components will become available in an open source project at the Eclipse foundation.
+One of the most important motivators for the Eclipse OMR project is the increasing importance of cloud computing
+platforms, where the polyglot of programming languages must all cooperate seamlessly in what can really
+be a diverse environment. Language runtimes must be monitored and managed adaptively to adjust to the
+current operating conditions in the cloud platform. But not all runtimes have the same kinds of
+responsiveness built in because most language runtimes today actually share very little technology.
+can hurt or even sabotage longer term success. But every language runtime community needs to go through
+this process, and as existing runtimes become more and more sophisticated, the path to success for new
+languages becomes even more difficult.
 
-We are calling the collection of these reusable language runtime components “OMR”. OMR has been used as a few different acronyms in the past, but it is now simply a name; the letters do not stand for anything.
+By introducing shareable core technology components for building all kinds of language runtimes,
+the Eclipse OMR project hopes to both make the process easier for new languages to bootstrap
+themselves as well as to provide mechanisms for existing runtimes to fill gaps or to reduce
+maintenance costs so that communities can focus more of their efforts on the opportunities and
+problems that are specific to their language.
 
-## What is Ruby+OMR?
+To learn more about the Eclipse OMR project, please visit us at [the Eclipse OMR Github page](https://github.com/eclipse/omr).
 
-One of our internal proof points, to make sure the OMR technology really could work in runtimes other than Java, was to try it out ourselves with (among other languages) Ruby. We added monitoring, garbage collection, and Just In Time (JIT) compilation technologies from the OMR project into Ruby 2.2.3. We tried to maintain compatibility with our changes, so that most Ruby applications and extensions should work just fine, although it *is* a preview and something for people to play around with. We do not recommend using this runtime in production.
+## So what’s in this Ruby + OMR preview?
 
-This technology preview release represents the current state of our Ruby+OMR proof point and we look forward to hearing what you think about it! You can try it out on Linux on x86, Linux on Z (IBM mainframes), or Linux on OpenPOWER.
+To make sure the Eclipse OMR technology really could work in runtimes other than Java, the OMR team has
+been working to create several proof points to use the technology with different language
+runtimes (like Ruby!). This technology preview release represents the current state of our Ruby proof
+point, with new GC, JIT compiler, and method profiling capabilities. It's not a toy: we've got it
+running Rails applications. We cannot claim it is ready for use in production, but we think it's good
+enough to be able to meet the goals outlined at the beginning of this document. You can try it out on Linux on x86, Linux on Z (IBM mainframes), or Linux on OpenPOWER. We look forward to hearing what you think about it! 
 
-Our longer term goal is for the community to help us structure the changes we've made to the Ruby runtime to maximize the benefit and so that they are acceptable for contribution to CRuby. We will not maintain the Ruby+OMR Technology Preview as a CRuby fork, although we will make updates to it over time as more OMR source code becomes available, or to address / accommodate feedback we get from the CRuby community. As we update the technology, we'll also update this documentation and bump the release number `r<N>` in the `ruby --version` output (see "Getting Started" section, below).
+We presented talks about our Ruby + OMR proof point at Ruby Kaigi 2015:
 
-The Ruby+OMR Technology preview is a medium to facilitate communicating with the Ruby community.
+* Matthew Gaudet at Ruby Kaigi:
+  [Experiments in sharing Java VM technology with CRuby](http://www.slideshare.net/MatthewGaudet/experiments-in-sharing-java-vm-technology-with-cruby)
 
-## Getting Started
+* Robert Young and Craig Lehmann at Ruby Kaigi:
+  [It's dangerous to GC alone. Take this!](http://www.slideshare.net/craiglehmann/the-omr-gc-talk-ruby-kaigi-2015)
 
-The rest of this manual describes how to get going with the Ruby+OMR Technology Preview, including how to install our docker image, where to find the CRuby changes we've made to incorporate the OMR technology, and how to activate and configure the various bits of OMR technology, as well as how to run Ruby so you can try it out yourself!  The rubyomrpreview Docker image comes with the sqlite3, pg, and rails GEMs installed.
+Our longer term goal is for the community to help us structure the changes we've made to the Ruby runtime to maximize the benefit and so that they are acceptable for contribution to Ruby. We will not maintain the Ruby + OMR Technology Preview as a Ruby fork, although we will make updates to it over time as more OMR source code becomes available, or to address / accommodate feedback we get from the Ruby community. As we update the technology, we'll also update this documentation and bump the release number `r<N>` in the `ruby --version` output.
 
-The directions are very similar for different platforms, but we have provided directions for each platform separately below. Please see the appropriate section below if you're working on Linux on X86, Linux on Z, or Linux on OpenPOWER. After following the directions, you can read the following sections to learn how to activate the various OMR capabilities within the Ruby+OMR Technology Preview.
+The Ruby + OMR Technology preview is a medium to facilitate communicating with the Ruby community.
+
+## Building Ruby + OMR
+
+The Ruby + OMR Technology Preview release can be built via:
+```
+$ git clone https://github.com/rubyomr-preview/ruby.git --branch ruby_2_2_omr --recursive 
+$ cd ruby
+$ autoconf
+$ ./configure SPEC=<specname>
+$ make
+$ make install
+```
+Since the Ruby + OMR code has only been tested on Linux x86-64, Linux PPC-LE-64, Linux PPC-BE-64
+and Linux 390-64 the acceptable values for `<specname>` are:
+```
+1. linux_x86-64
+2. linux_ppc-64_le_gcc
+3. linux_ppc-64
+4. linux_390-64
+```
+
+Building with this simple sequence of commands will download the latest version of the Ruby + OMR Technology
+Preview and Eclipse OMR, build them together and install them onto your system. That's it!
+
+There are more configuration options than the simple set listed above, which is just a high level
+description. Search for "OMR" and hopefully you'll find the tags we used self explanatory. If not,
+feel free to ask questions!
+
+Unfortunately, not all of the Eclipse OMR project is available in the open (we're working on it *really* hard). The place to look for the most up to date source code is at [The Ruby + Eclipse OMR Ruby repo](https://github.com/rubyomr-preview/ruby). In the meantime you can test out these features by using the Docker images.
+
+## Getting Started with the Docker Images
+
+To make it even easier for people to try out the Ruby + OMR Technology Preview without having to clone
+repositories or build, we also have three docker images available that come with the Ruby + OMR Technology
+Preview already built and pre-installed. Docker images make it easy to avoid fussing with platform
+specifics.  The images have a preinstalled Ruby 2.2.x with built-in OMR technology. Also included is
+a monitoring agent which can be used with IBM Health Centre to visualize Ruby method profiles and garbage
+collection performance while your Ruby application is running.
+
+The Eclipse OMR technology itself is included only as part of the prebuilt binaries which you can access by
+simply running ruby (/usr/local/bin/ruby). 
+
+The directions are very similar for different platforms, but we have provided directions for each platform separately below. Please see the appropriate section below if you're working on Linux on X86, Linux on Z, or Linux on OpenPOWER. After following the directions, you can read the following sections to learn how to activate the various OMR capabilities within the Ruby + OMR Technology Preview. The rubyomrpreview Docker image comes with the sqlite3, pg, and rails GEMs installed. The Linux X86 Docker image has been updated to the latest version and we will be updating the Linux on Z and Linux on OpenPOWER soon.
 
 ### Linux on x86 64-bit
 
@@ -44,7 +116,7 @@ The directions are very similar for different platforms, but we have provided di
 
 2. Download the rubyomrpreview docker image from Box.com with the command:
 
-        $ wget https://ibm.box.com/shared/static/1vlbbf3w6g8usthf91p40m3t1x8hd5hs.tgz -O rubyomrpreview-x86_64.tgz
+        $ wget https://ibm.box.com/shared/static/sy7pgu7pqbyht9j3g3tvko77ska1k8x1.tgz -O rubyomrpreview-x86_64.tgz
 
 3. Load the docker image locally:
 
@@ -59,7 +131,7 @@ The directions are very similar for different platforms, but we have provided di
 5. You are now running in an Ubuntu 15.10 image. To verify that the correct rubyomrpreview version of Ruby is on the path, use the command:  
 
         $ ruby --version
-        ruby 2.2.3p97 (OMR Preview r1)(2015-04-14) [x86_64-linux]
+        ruby 2.2.5p285 (Eclipse OMR Preview r1) (2016-03-29) [x86_64-linux]
 
 6. You're ready to go!
 
@@ -122,7 +194,7 @@ IBM Monitoring and Diagnostic Tools - Health Center is a freely-available diagno
 
 Health Center consists of the following parts:
 
-* An agent which runs in the same environment as your application and collects data. An agent is already included in the Ruby+OMR Technology Preview.
+* An agent which runs in the same environment as your application and collects data. An agent is already included in the Ruby + OMR Technology Preview.
 * A client which connects to the agent to retrieve and display the data. You must download and install the client, as described in http://www.ibm.com/developerworks/java/jdk/tools/healthcenter/.
 
 The agent and client communicate through an MQTT broker, which is not part of Health Center. The [Mosquitto MQTT broker](http://mosquitto.org) has been pre-installed in the Linux on x86 Docker image, but has not been installed in the Linux on Z Docker image (for the Z platform, it makes more sense to start the broker on another machine and specify the broker machine's host name and the port to use in the `healthcenter.properties` file as described in the next section).
@@ -313,7 +385,7 @@ Set the initial heap size to 64M, the maximum heap size to 1G and write verbose 
 
 By default, the JIT compiler is not enabled so Ruby applications will run in the interpreter just like you're used to. To enable JIT compilation in the Ruby+OMR technology preview, use the environment variable `OMR_JIT_OPTIONS` as described below. The JIT compiler support is considered experimental at this point, and not all applications may be stable when the JIT compiler is enabled.
 
-The JIT compiler currently supports most, but not all, Ruby bytecodes so not all methods can be JIT compiled.  Method compilation is currently synchronous, which means that Ruby code execution is paused when a method is being compiled. When the method finishes compiling, Ruby code execution resumes by invoking the compiled method and subsequent invocations to that method from either the interpreter or other compiled methods will also dispatch to the method's compiled code, though not yet directly (compiled method dispatch still shares CRuby runtime code paths with the interpreter). When the JIT is enabled, a shared library called librbjit.so will be loaded into the Ruby process.
+The JIT compiler currently supports most, but not all, Ruby bytecodes so not all methods can be JIT compiled.  Method compilation is currently synchronous, which means that Ruby code execution is paused when a method is being compiled. When the method finishes compiling, Ruby code execution resumes by invoking the compiled method and subsequent invocations to that method from either the interpreter or other compiled methods will also dispatch to the method's compiled code, though not yet directly (compiled method dispatch still shares Ruby runtime code paths with the interpreter). When the JIT is enabled, a shared library called librbjit.so will be loaded into the Ruby process.
 
 The JIT compiler is disabled by default unless the `OMR_JIT_OPTIONS` environment has been set. Enable JIT compilation by setting:
 
