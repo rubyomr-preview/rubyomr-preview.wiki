@@ -1,6 +1,8 @@
 # Ruby + OMR Technology Preview User's Guide
 
-Welcome to the Ruby + OMR Technology Preview! The Eclipse OMR team put this preview together to show how the Eclipse OMR technology could be integrated into Ruby. We are releasing this technology preview for a couple of reasons:
+Welcome to the [Ruby + OMR Technology Preview](https://github.com/rubyomr-preview/ruby)! The Eclipse OMR team put this preview together to show how the Eclipse OMR technology could be integrated into Ruby.
+
+We are releasing this technology preview for a couple of reasons:
 
 1. So that people can try out the Eclipse OMR technology in Ruby
 2. To get feedback on how Eclipse OMR was integrated into Ruby
@@ -44,14 +46,11 @@ problems that are specific to their language.
 
 To learn more about the Eclipse OMR project, please visit us at [the Eclipse OMR Github page](https://github.com/eclipse/omr).
 
-## So what’s in this Ruby + OMR preview?
+## So what’s in this Ruby + OMR Preview?
 
 To make sure the Eclipse OMR technology really could work in runtimes other than Java, the OMR team has
 been working to create several proof points to use the technology with different language
-runtimes (like Ruby!). This technology preview release represents the current state of our Ruby proof
-point, with new GC, JIT compiler, and method profiling capabilities. It's not a toy: we've got it
-running Rails applications. We cannot claim it is ready for use in production, but we think it's good
-enough to be able to meet the goals outlined at the beginning of this document. You can try it out on Linux on x86, Linux on Z (IBM mainframes), or Linux on OpenPOWER. We look forward to hearing what you think about it! 
+runtimes (like Ruby!). [The Ruby + Eclipse OMR Technology Preview](https://github.com/rubyomr-preview/ruby) technology represents the current state of our Ruby proof point, with new GC, JIT compiler, and method profiling capabilities. It's not a toy: we've got it running Rails applications. We cannot claim it is ready for use in production, but we think it's good enough to be able to meet the goals outlined at the beginning of this document. You can try it out on Linux on x86, Linux on Z (IBM mainframes), or Linux on OpenPOWER. We look forward to hearing what you think about it! 
 
 We presented talks about our Ruby + OMR proof point at Ruby Kaigi 2015:
 
